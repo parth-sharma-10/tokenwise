@@ -1,11 +1,34 @@
 import type { Tier, TaskType } from "@/engine/types";
-// PLACEHOLDER until MODEL_TIERS.md research lands; do not ship.
-const flat = (n: Tier): Record<TaskType, Tier> => ({ chat: n, classification: n, summarisation: n, code: n, rag: n, agentic: n });
+
+// Quality tier per model and task: 1 frontier, 2 good enough, 3 cheapest acceptable,
+// 4 not recommended. Evidence and judgment flags live in MODEL_TIERS.md.
+type Row = [chat: Tier, classification: Tier, summarisation: Tier, code: Tier, rag: Tier, agentic: Tier];
+
+const row = ([chat, classification, summarisation, code, rag, agentic]: Row): Record<TaskType, Tier> => ({
+  chat,
+  classification,
+  summarisation,
+  code,
+  rag,
+  agentic,
+});
+
 export const TIERS: Record<string, Record<TaskType, Tier>> = {
-  "gpt-6.3-astra": flat(1), "gpt-6.2-sol": flat(2), "gpt-6-luna": flat(3),
-  "claude-fable-5-2": flat(1), "claude-sonnet-5-5": flat(2), "claude-haiku-5-5": flat(3),
-  "gemini-4-carbon": flat(1), "gemini-4-neon": flat(2), "gemini-3.5-flash-lite": flat(3),
-  "mistral-large-4-0": flat(2), "mistral-small-4-0-26-03": flat(3), "ministral-3-3b-25-12": flat(3),
-  "deepseek-v4-pro": flat(2), "deepseek-flash": flat(3),
-  "qwen4-max": flat(2), "qwen3-6-plus": flat(3), "qwen3-8-flash": flat(3),
+  "gpt-6.3-astra": row([1, 2, 2, 1, 1, 1]),
+  "gpt-6.2-sol": row([2, 2, 2, 2, 2, 2]),
+  "gpt-6-luna": row([3, 3, 3, 3, 3, 4]),
+  "claude-fable-5-2": row([1, 2, 2, 1, 1, 1]),
+  "claude-sonnet-5-5": row([2, 2, 2, 2, 2, 2]),
+  "claude-haiku-5-5": row([3, 3, 3, 3, 3, 4]),
+  "gemini-4-carbon": row([2, 2, 2, 1, 2, 2]),
+  "gemini-4-neon": row([2, 2, 2, 1, 2, 1]),
+  "gemini-3.5-flash-lite": row([3, 3, 3, 4, 3, 4]),
+  "mistral-large-4-0": row([3, 3, 3, 3, 3, 3]),
+  "mistral-small-4-0-26-03": row([4, 3, 3, 4, 4, 4]),
+  "ministral-3-3b-25-12": row([4, 3, 4, 4, 4, 4]),
+  "deepseek-v4-pro": row([3, 3, 3, 3, 3, 3]),
+  "deepseek-flash": row([3, 3, 3, 3, 3, 3]),
+  "qwen4-max": row([3, 3, 3, 3, 3, 3]),
+  "qwen3-6-plus": row([3, 3, 3, 4, 3, 4]),
+  "qwen3-8-flash": row([3, 3, 3, 4, 3, 4]),
 };
