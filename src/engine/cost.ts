@@ -13,7 +13,10 @@ function perRequestCosts(model: Model, line: WorkloadLine, cache: boolean) {
   const output = (line.outputTokens * model.outputPer1M) / M;
   const plain = (line.inputTokens * model.inputPer1M) / M + output;
   const canCache =
-    cache && model.cacheReadPer1M !== null && line.prefixShare > 0;
+    cache &&
+    model.cacheReadPer1M !== null &&
+    prefix > 0 &&
+    prefix >= model.minCacheTokens;
   if (!canCache) return { plain, cached: plain };
   const read = model.cacheReadPer1M as number;
   const write = model.cacheWritePer1M ?? model.inputPer1M;

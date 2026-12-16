@@ -22,6 +22,8 @@ export interface Model {
   /** null when the provider has no prompt caching for this model. */
   cacheReadPer1M: number | null;
   cacheWritePer1M: number | null;
+  /** Shortest cacheable prefix in tokens; caching is unavailable below it. */
+  minCacheTokens: number;
   /** Fraction off for batch, 0 when no batch API. */
   batchDiscount: number;
   /** True only when the provider documents that batch and cache discounts combine. */

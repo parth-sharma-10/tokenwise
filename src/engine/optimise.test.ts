@@ -10,7 +10,7 @@ const t = (n: 1 | 2 | 3 | 4) => ({
 const model = (o: Partial<Model> & Pick<Model, "id">): Model => ({
   provider: "acme", name: o.id, size: "mid",
   inputPer1M: 10, outputPer1M: 30,
-  cacheReadPer1M: 1, cacheWritePer1M: 12.5,
+  cacheReadPer1M: 1, cacheWritePer1M: 12.5, minCacheTokens: 0,
   batchDiscount: 0.5, batchStacksWithCache: false,
   tiers: t(1), ...o,
 });
@@ -91,6 +91,14 @@ describe("levers do not double count", () => {
   it("optimised cost is never above current cost", () => {
     const r = optimise(catalog, [busy, line({ task: "agentic" })]);
     expect(r.optimisedMonthly).toBeLessThanOrEqual(r.currentMonthly);
+  });
+});
+
+describe("cache minimum", () => {
+  it("gives no caching saving when the prefix is shorter than the model minimum", () => {
+    const strict = { ...big, minCacheTokens: 1024 };
+    const r = optimiseLine([strict], line({ prefixShare: 0.5 })); // 500-token prefix
+    expect(r.levers.caching).toBe(0);
   });
 });
 
