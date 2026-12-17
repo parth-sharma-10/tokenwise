@@ -4,6 +4,7 @@ import { CATALOG } from "@/catalog/prices";
 import { optimise } from "@/engine/optimise";
 import type { WorkloadLine } from "@/engine/types";
 import { STORAGE_KEY, newLine } from "@/lib/workload";
+import { IntakePanel } from "./IntakePanel";
 import { Results } from "./Results";
 import { WorkloadForm } from "./WorkloadForm";
 
@@ -40,6 +41,12 @@ function CalculatorInner() {
 
   return (
     <div className="space-y-10">
+      <IntakePanel
+        onAccept={(l) => {
+          setLines(l);
+          setShown(false);
+        }}
+      />
       <WorkloadForm lines={lines} onChange={setLines} />
       <button
         type="button"
