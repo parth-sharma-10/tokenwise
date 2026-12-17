@@ -41,9 +41,9 @@ AA Intelligence Index (https://artificialanalysis.ai/leaderboards/models, read 2
 | qwen3-8-flash | 28 | closest AA row name ("3.8-Flash-Next") |
 | gpt-6-luna | 28 | |
 | mistral-large-4-0 | 26 | |
-| deepseek-v4-pro | 23 | a search snippet said 36; sources conflict |
+| deepseek-v4-pro | 23 | re-read in a browser 2026-12-17: row "DeepSeek V4 Pro 0813 Max" shows 23; the 36 snippet is not on the leaderboard page |
 | gemini-3.5-flash-lite | 12 | |
-| mistral-small-4-0-26-03 | 4 | looks implausibly low; suspect |
+| mistral-small-4-0-26-03 | 4 | re-read 2026-12-17: row "Mistral Small 4 Reasoning" shows 4; low but confirmed, tiers stay as set |
 | ministral-3-3b-25-12 | none | AA lists 3B/8B/14B rows without an index |
 | qwen3-6-plus | none | not listed |
 

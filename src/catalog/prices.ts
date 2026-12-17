@@ -1,4 +1,4 @@
-// Prices and rules: see PRICING_SOURCES.md (checked 2026-12-16). Tiers: MODEL_TIERS.md.
+// Prices and rules: see PRICING_SOURCES.md (checked 2026-12-17). Tiers: MODEL_TIERS.md.
 import type { Model } from "@/engine/types";
 import { TIERS } from "./tiers";
 
@@ -14,7 +14,7 @@ const priced: Priced[] = [
   { id: "gemini-4-carbon", provider: "Google", name: "Gemini 4 Carbon", size: "flagship", inputPer1M: 4, outputPer1M: 20, cacheReadPer1M: 0.2, cacheWritePer1M: null, minCacheTokens: 4096, batchDiscount: 0.5, batchStacksWithCache: true },
   { id: "gemini-4-neon", provider: "Google", name: "Gemini 4 Neon", size: "mid", inputPer1M: 3, outputPer1M: 15, cacheReadPer1M: 0.15, cacheWritePer1M: null, minCacheTokens: 4096, batchDiscount: 0.5, batchStacksWithCache: true },
   { id: "gemini-3.5-flash-lite", provider: "Google", name: "Gemini 3.5 Flash-Lite", size: "small", inputPer1M: 0.3, outputPer1M: 2.5, cacheReadPer1M: 0.03, cacheWritePer1M: null, minCacheTokens: 4096, batchDiscount: 0.5, batchStacksWithCache: true },
-  { id: "mistral-large-4-0", provider: "Mistral", name: "Mistral Large 4", size: "flagship", inputPer1M: 0.7, outputPer1M: 2.1, cacheReadPer1M: 0.07, cacheWritePer1M: null, minCacheTokens: 0, batchDiscount: 0.5, batchStacksWithCache: false },
+  { id: "mistral-large-4-0", provider: "Mistral", name: "Mistral Large 4", size: "flagship", inputPer1M: 0.7, outputPer1M: 2.1, cacheReadPer1M: 0.07, cacheWritePer1M: null, minCacheTokens: 0, batchDiscount: 0.5, batchStacksWithCache: true },
   { id: "mistral-small-4-0-26-03", provider: "Mistral", name: "Mistral Small 4", size: "mid", inputPer1M: 0.15, outputPer1M: 0.6, cacheReadPer1M: null, cacheWritePer1M: null, minCacheTokens: 0, batchDiscount: 0.5, batchStacksWithCache: false },
   { id: "ministral-3-3b-25-12", provider: "Mistral", name: "Ministral 3 3B", size: "small", inputPer1M: 0.1, outputPer1M: 0.1, cacheReadPer1M: null, cacheWritePer1M: null, minCacheTokens: 0, batchDiscount: 0.5, batchStacksWithCache: false },
   { id: "deepseek-v4-pro", provider: "DeepSeek", name: "DeepSeek V4 Pro", size: "flagship", inputPer1M: 1.32, outputPer1M: 3.96, cacheReadPer1M: 0.044, cacheWritePer1M: null, minCacheTokens: 0, batchDiscount: 0, batchStacksWithCache: false },

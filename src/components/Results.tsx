@@ -74,6 +74,18 @@ export function Results({ report }: { report: Report }) {
       </div>
       <div>
         <h3 className="mb-3 text-lg font-semibold">By line</h3>
+        <p className="mb-3 text-sm text-stone-700">
+          Prices are published list prices. Quality tiers are approximate: they are our
+          judgment, backed by one benchmark per cell at best, not a measurement of your
+          task.{" "}
+          <a
+            className="underline"
+            href="https://github.com/parth-sharma-10/tokenwise/blob/main/MODEL_TIERS.md"
+          >
+            See the evidence and gaps
+          </a>
+          .
+        </p>
         <ul className="space-y-3">
           {report.lines.map((r, i) => (
             <li key={r.lineId} className="rounded-xl border border-stone-300 bg-white p-4">
